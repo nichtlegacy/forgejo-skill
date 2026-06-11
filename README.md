@@ -51,6 +51,7 @@ Repository links:
 
 ```text
 GitHub:   https://github.com/nichtlegacy/forgejo-skill
+skills.sh: https://www.skills.sh/nichtlegacy/forgejo-skill
 ```
 
 ## Local Maintenance
