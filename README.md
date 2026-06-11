@@ -2,8 +2,6 @@
 
 Reusable skills for Forgejo-focused agents.
 
-[![skills.sh](https://skills.sh/b/nichtlegacy/forgejo-skill)](https://skills.sh/nichtlegacy/forgejo-skill)
-
 Current skill:
 
 - `forgejo-api`: local Swagger mirror, task router, workflow playbooks, and query scripts for the Forgejo REST API
@@ -53,7 +51,6 @@ Repository links:
 
 ```text
 GitHub:   https://github.com/nichtlegacy/forgejo-skill
-skills.sh: https://skills.sh/nichtlegacy/forgejo-skill
 ```
 
 ## Local Maintenance
