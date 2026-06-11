@@ -2,6 +2,8 @@
 
 Reusable skills for Forgejo-focused agents.
 
+[![skills.sh](https://skills.sh/b/nichtlegacy/forgejo-skill)](https://skills.sh/nichtlegacy/forgejo-skill)
+
 Current skill:
 
 - `forgejo-api`: local Swagger mirror, task router, workflow playbooks, and query scripts for the Forgejo REST API
@@ -11,13 +13,13 @@ Current skill:
 For Codex and other supported agents:
 
 ```bash
-npx skills add <owner>/<repo>
+npx skills add nichtlegacy/forgejo-skill
 ```
 
 Install just this skill from a multi-skill repo:
 
 ```bash
-npx skills add <owner>/<repo> --skill forgejo-api
+npx skills add nichtlegacy/forgejo-skill --skill forgejo-api
 ```
 
 Local discovery check:
@@ -45,15 +47,14 @@ The actual installable skill package lives under `skills/forgejo-api/`. Root fil
 
 - `skills.sh.json` customizes the repository page on `skills.sh`
 - after the repo is published and installed at least once through the CLI, `skills.sh` can pick it up for indexing
-- the install command for Codex follows the current `skills.sh` guidance: `npx skills add <owner>/<repo>`
+- the install command for Codex follows the current `skills.sh` guidance: `npx skills add nichtlegacy/forgejo-skill`
 
-Badge template after publish:
+Repository links:
 
-```md
-[![skills.sh](https://skills.sh/b/<owner>/<repo>)](https://skills.sh/<owner>/<repo>)
+```text
+GitHub:   https://github.com/nichtlegacy/forgejo-skill
+skills.sh: https://skills.sh/nichtlegacy/forgejo-skill
 ```
-
-Replace `<owner>/<repo>` with the real GitHub repository path before enabling the badge.
 
 ## Local Maintenance
 
