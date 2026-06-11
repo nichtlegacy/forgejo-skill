@@ -1,0 +1,13 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Forgejo",
+      "description": "Skills for self-hosted Forgejo API work and automation.",
+      "skills": [
+        "forgejo-api"
+      ]
+    }
+  ]
+}

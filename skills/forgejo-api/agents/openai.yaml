@@ -1,0 +1,7 @@
+interface:
+  display_name: "Forgejo API"
+  short_description: "Search and operate a Forgejo REST API"
+  default_prompt: "Use $forgejo-api to inspect the local Forgejo Swagger mirror, choose the right endpoint, and build the request or payload I need."
+
+policy:
+  allow_implicit_invocation: true
