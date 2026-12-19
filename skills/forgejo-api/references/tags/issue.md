@@ -1,6 +1,6 @@
 # Tag: issue
 
-- Operations: `67`
+- Operations: `69`
 
 ## GET `/repos/issues/search`
 
@@ -391,6 +391,26 @@
 - Query params: none
 - Body schema: `DeleteLabelsOption`
 - Responses: `204`, `403`, `404`, `422`
+
+## DELETE `/repos/{owner}/{repo}/issues/{index}/lock`
+
+- Summary: Unlock an issue
+- Operation ID: `unlockIssue`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `index`
+- Query params: none
+- Body schema: none
+- Responses: `204`, `403`, `404`, `409`
+
+## PUT `/repos/{owner}/{repo}/issues/{index}/lock`
+
+- Summary: Lock an issue
+- Operation ID: `lockIssue`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `index`
+- Query params: none
+- Body schema: `IssueLockOption`
+- Responses: `204`, `403`, `404`, `409`
 
 ## DELETE `/repos/{owner}/{repo}/issues/{index}/pin`
 

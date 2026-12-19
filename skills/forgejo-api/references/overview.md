@@ -1,13 +1,13 @@
 # Forgejo API Snapshot
 
 - Source URL pattern: `https://<forgejo-host>/swagger.v1.json`
-- Fetched at: `2026-06-11T15:16:47+00:00`
-- Reported version: `15.0.2+gitea-1.22.0`
+- Fetched at: `2026-12-12T18:15:53+00:00`
+- Reported version: `17.0.3+gitea-1.22.0`
 - Title: `Forgejo API`
 - Base path: `/api/v1`
-- Paths: `314`
-- Operations: `491`
-- Definitions: `244`
+- Paths: `331`
+- Operations: `512`
+- Definitions: `248`
 
 ## Auth Surface
 
@@ -23,12 +23,12 @@
 
 ## Tag Families
 
-- [repository](tags/repository.md): `188` operations
-- [user](tags/user.md): `79` operations
+- [repository](tags/repository.md): `201` operations
+- [user](tags/user.md): `81` operations
+- [issue](tags/issue.md): `69` operations
 - [organization](tags/organization.md): `69` operations
-- [issue](tags/issue.md): `67` operations
-- [admin](tags/admin.md): `48` operations
-- [miscellaneous](tags/miscellaneous.md): `13` operations
+- [admin](tags/admin.md): `51` operations
+- [miscellaneous](tags/miscellaneous.md): `14` operations
 - [activitypub](tags/activitypub.md): `11` operations
 - [notification](tags/notification.md): `7` operations
 - [package](tags/package.md): `6` operations

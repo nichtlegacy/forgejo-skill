@@ -1,6 +1,6 @@
 # Tag: repository
 
-- Operations: `188`
+- Operations: `201`
 
 ## POST `/repos/migrate`
 
@@ -51,6 +51,76 @@
 - Query params: none
 - Body schema: `EditRepoOption`
 - Responses: `200`, `403`, `404`, `422`
+
+## GET `/repos/{owner}/{repo}/actions/artifacts`
+
+- Summary: List a repository's artifacts
+- Operation ID: `ListActionArtifacts`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`
+- Query params: `name`, `page`, `limit`
+- Body schema: none
+- Responses: `200`, `400`, `403`
+
+## DELETE `/repos/{owner}/{repo}/actions/artifacts/{artifact_id}`
+
+- Summary: Mark an artifact for deletion
+- Operation ID: `DeleteActionArtifact`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `artifact_id`
+- Query params: none
+- Body schema: none
+- Responses: `204`, `400`, `403`, `404`
+
+## GET `/repos/{owner}/{repo}/actions/artifacts/{artifact_id}`
+
+- Summary: Get an artifact by ID
+- Operation ID: `GetActionArtifact`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `artifact_id`
+- Query params: none
+- Body schema: none
+- Responses: `200`, `400`, `403`, `404`
+
+## GET `/repos/{owner}/{repo}/actions/artifacts/{artifact_id}/zip`
+
+- Summary: Download an artifact
+- Operation ID: `DownloadActionArtifact`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `artifact_id`
+- Query params: none
+- Body schema: none
+- Responses: `200`, `400`, `403`, `404`
+
+## GET `/repos/{owner}/{repo}/actions/jobs/{job_id}`
+
+- Summary: Get a single workflow run job, including its step list
+- Operation ID: `repoGetActionJob`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `job_id`
+- Query params: none
+- Body schema: none
+- Responses: `200`, `401`, `403`, `404`
+
+## GET `/repos/{owner}/{repo}/actions/jobs/{job_id}/logs`
+
+- Summary: Download the plaintext logs of an action job
+- Operation ID: `repoGetActionJobLogs`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `job_id`
+- Query params: `attempt`, `step`, `q`, `qi`, `format`
+- Body schema: none
+- Responses: `200`, `206`, `401`, `403`, `404`
+
+## POST `/repos/{owner}/{repo}/actions/jobs/{job_id}/rerun`
+
+- Summary: Rerun a completed workflow job and its dependent jobs
+- Operation ID: `repoRerunActionJob`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `job_id`
+- Query params: none
+- Body schema: none
+- Responses: `204`, `400`, `403`, `404`
 
 ## GET `/repos/{owner}/{repo}/actions/runners`
 
@@ -122,6 +192,16 @@
 - Body schema: none
 - Responses: `200`, `400`, `403`
 
+## DELETE `/repos/{owner}/{repo}/actions/runs/{run_id}`
+
+- Summary: Delete a completed workflow run.
+- Operation ID: `DeleteActionRun`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `run_id`
+- Query params: none
+- Body schema: none
+- Responses: `204`, `400`, `403`, `404`
+
 ## GET `/repos/{owner}/{repo}/actions/runs/{run_id}`
 
 - Summary: Get an action run
@@ -131,6 +211,56 @@
 - Query params: none
 - Body schema: none
 - Responses: `200`, `400`, `403`, `404`
+
+## GET `/repos/{owner}/{repo}/actions/runs/{run_id}/artifacts`
+
+- Summary: List artifacts of a workflow run
+- Operation ID: `ListActionRunArtifacts`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `run_id`
+- Query params: `name`, `page`, `limit`
+- Body schema: none
+- Responses: `200`, `400`, `403`, `404`
+
+## POST `/repos/{owner}/{repo}/actions/runs/{run_id}/cancel`
+
+- Summary: Cancel a pending or running workflow run.
+- Operation ID: `CancelActionRun`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `run_id`
+- Query params: none
+- Body schema: none
+- Responses: `204`, `403`, `404`
+
+## GET `/repos/{owner}/{repo}/actions/runs/{run_id}/jobs`
+
+- Summary: List jobs of a workflow run
+- Operation ID: `ListActionRunJobs`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `run_id`
+- Query params: none
+- Body schema: none
+- Responses: `200`, `400`, `403`, `404`
+
+## GET `/repos/{owner}/{repo}/actions/runs/{run_id}/logs`
+
+- Summary: Download a ZIP of plaintext logs for every job in an action run
+- Operation ID: `repoGetActionRunLogs`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `run_id`
+- Query params: none
+- Body schema: none
+- Responses: `200`, `401`, `403`, `404`
+
+## POST `/repos/{owner}/{repo}/actions/runs/{run_id}/rerun`
+
+- Summary: Rerun a finished (succeeded, failed, cancelled or skipped) workflow run.
+- Operation ID: `RerunActionRun`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `owner`, `repo`, `run_id`
+- Query params: none
+- Body schema: none
+- Responses: `204`, `400`, `403`, `404`
 
 ## GET `/repos/{owner}/{repo}/actions/secrets`
 
@@ -230,7 +360,7 @@
 - Path params: `owner`, `repo`, `workflowfilename`
 - Query params: none
 - Body schema: `DispatchWorkflowOption`
-- Responses: `201`, `204`, `404`
+- Responses: `201`, `204`, `400`, `404`
 
 ## GET `/repos/{owner}/{repo}/activities/feeds`
 
@@ -478,7 +608,7 @@
 - Operation ID: `repoCompareDiff`
 - Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
 - Path params: `owner`, `repo`, `basehead`
-- Query params: none
+- Query params: `verification`, `files`
 - Body schema: none
 - Responses: `200`, `404`
 
@@ -988,7 +1118,7 @@
 - Operation ID: `repoListPullRequests`
 - Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
 - Path params: `owner`, `repo`
-- Query params: `state`, `sort`, `milestone`, `labels`, `poster`, `page`, `limit`
+- Query params: `state`, `sort`, `milestone`, `labels`, `poster`, `base`, `head`, `page`, `limit`
 - Body schema: none
 - Responses: `200`, `400`, `404`, `500`
 

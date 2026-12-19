@@ -1,6 +1,6 @@
 # Tag: admin
 
-- Operations: `48`
+- Operations: `51`
 
 ## GET `/admin/actions/runners`
 
@@ -358,7 +358,7 @@
 - Operation ID: `adminSearchUsers`
 - Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
 - Path params: none
-- Query params: `source_id`, `login_name`, `sort`, `page`, `limit`
+- Query params: `source_id`, `login_name`, `is_2fa_enabled`, `sort`, `page`, `limit`
 - Body schema: none
 - Responses: `200`, `403`
 
@@ -481,3 +481,33 @@
 - Query params: none
 - Body schema: `CreateRepoOption`
 - Responses: `201`, `400`, `403`, `404`, `409`, `422`
+
+## GET `/admin/users/{username}/tokens`
+
+- Summary: List the specified user's access tokens
+- Operation ID: `adminListUserAccessTokens`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `username`
+- Query params: `page`, `limit`
+- Body schema: none
+- Responses: `200`, `403`, `404`
+
+## POST `/admin/users/{username}/tokens`
+
+- Summary: Create an access token for the specified user
+- Operation ID: `adminCreateUserAccessToken`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `username`
+- Query params: none
+- Body schema: `CreateAccessTokenOption`
+- Responses: `201`, `400`, `403`, `404`
+
+## DELETE `/admin/users/{username}/tokens/{token}`
+
+- Summary: Delete an access token for the specified user
+- Operation ID: `adminDeleteUserAccessToken`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: `username`, `token`
+- Query params: none
+- Body schema: none
+- Responses: `204`, `403`, `404`, `422`

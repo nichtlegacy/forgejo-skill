@@ -12,7 +12,7 @@ These are the status codes that matter most in real Forgejo API work.
 ## Common Error Shapes
 
 - `400`: malformed request, missing required query/body piece, or bad enum/value
-- `401`: auth missing or invalid
+- `401`: auth missing or invalid; `auth method not allowed` means the endpoint needs basic auth with the password (token create or delete)
 - `403`: auth exists but lacks permission
 - `404`: wrong owner/repo/path/id, or resource not visible to current auth
 - `405`: invalid merge state or unsupported method pattern for that route

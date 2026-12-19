@@ -19,23 +19,23 @@ This is a compact index over the raw Swagger `definitions` map.
 
 ## Issue
 
-- Count: `12`
-- Examples: `Issue`, `IssueConfig`, `IssueConfigContactLink`, `IssueConfigValidation`, `IssueDeadline`, `IssueFormField`, `IssueFormFieldType`, `IssueFormFieldVisible`, `IssueLabelsOption`, `IssueMeta`, `IssueTemplate`, `IssueTemplateLabels`
+- Count: `13`
+- Examples: `Issue`, `IssueConfig`, `IssueConfigContactLink`, `IssueConfigValidation`, `IssueDeadline`, `IssueFormField`, `IssueFormFieldType`, `IssueFormFieldVisible`, `IssueLabelsOption`, `IssueLockOption`, `IssueMeta`, `IssueTemplate` ...
 
 ## Other
 
-- Count: `12`
-- Examples: `APIError`, `APIForbiddenError`, `APIInternalServerError`, `APIInvalidTopicsError`, `APINotFound`, `APIRepoArchivedError`, `APIUnauthorizedError`, `APIValidationError`, `GPGKey`, `GPGKeyEmail`, `OAuth2Application`, `PRBranchInfo`
+- Count: `13`
+- Examples: `APIError`, `APIForbiddenError`, `APIInternalServerError`, `APIInvalidTopicsError`, `APINotFound`, `APIRepoArchivedError`, `APIUnauthorizedError`, `APIValidationError`, `APRemoteFollowOption`, `GPGKey`, `GPGKeyEmail`, `OAuth2Application` ...
+
+## Action
+
+- Count: `8`
+- Examples: `ActionArtifact`, `ActionRun`, `ActionRunJob`, `ActionRunJobStep`, `ActionRunner`, `ActionTask`, `ActionTaskResponse`, `ActionVariable`
 
 ## Commit
 
 - Count: `8`
 - Examples: `Commit`, `CommitAffectedFiles`, `CommitDateOptions`, `CommitMeta`, `CommitStats`, `CommitStatus`, `CommitStatusState`, `CommitUser`
-
-## Action
-
-- Count: `6`
-- Examples: `ActionRun`, `ActionRunJob`, `ActionRunner`, `ActionTask`, `ActionTaskResponse`, `ActionVariable`
 
 ## Git
 

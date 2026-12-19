@@ -31,6 +31,21 @@ python3 scripts/query_forgejo_api.py --schema CreateRepoOption
 python3 scripts/query_forgejo_api.py --path-prefix /user/repos --show-schema
 ```
 
+## Repo Avatar
+
+- set: `POST /repos/{owner}/{repo}/avatar` (`UpdateRepoAvatarOption`, `{"image":"<base64>"}`), expect `204`
+- remove: `DELETE /repos/{owner}/{repo}/avatar`, expect `204`
+- check: `GET /repos/{owner}/{repo}` -> `avatar_url` non-empty
+
+Token needs `write:repository`. Accepted: PNG, JPEG, GIF, WebP. **No SVG, no ICO**: rasterise first (512x512 PNG). The base64 body is large, so send it from a file:
+
+```bash
+printf '{"image":"%s"}' "$(base64 -w0 avatar.png)" > avatar.json
+python3 scripts/forgejo_request.py POST /repos/owner/repo/avatar --data-file avatar.json --content-type application/json
+```
+
+The call bumps `repository.updated_unix`. The body is `{"image": "<base64 PNG>"}`; a square PNG of at least 290 px works best.
+
 ## File And Content Mutation
 
 Single file:

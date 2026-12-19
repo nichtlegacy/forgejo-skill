@@ -1,6 +1,16 @@
 # Tag: miscellaneous
 
-- Operations: `13`
+- Operations: `14`
+
+## GET `/actions/run`
+
+- Summary: Get a workflow run associated with a token
+- Operation ID: `getActionsRun`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: none
+- Query params: none
+- Body schema: none
+- Responses: `200`
 
 ## GET `/gitignore/templates`
 

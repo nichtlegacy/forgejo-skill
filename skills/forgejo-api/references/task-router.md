@@ -9,6 +9,7 @@ Use [workflows/repo-and-content.md](workflows/repo-and-content.md) when the task
 - create, inspect, edit, archive, or delete repos
 - create or update files through the API
 - deploy keys
+- repo avatar (icon)
 - branch protection
 - repo webhooks
 - raw file or contents lookup
@@ -24,12 +25,13 @@ python3 scripts/query_forgejo_api.py --match /hooks --show-schema
 
 ## Actions And Automation
 
-Use [workflows/automation-and-actions.md](workflows/automation-and-actions.md) when the task is about:
+Use [workflows/automation-and-actions.md](workflows/automation-and-actions.md) for Actions configuration and use [workflows/actions-diagnostics.md](workflows/actions-diagnostics.md) when the task is about:
 
-- Actions secrets or variables
+- Actions secrets or variables (`REGISTRY_TOKEN` for image pushes: `scripts/forgejo_registry_token.py`)
 - runner registration or listing
 - workflow dispatch
-- action runs or jobs
+- action run numbers, run IDs, jobs, attempts, or logs
+- finding the reason for a failed or skipped job
 
 Fast query shortcuts:
 
@@ -37,7 +39,11 @@ Fast query shortcuts:
 python3 scripts/query_forgejo_api.py --match actions/secrets --show-schema
 python3 scripts/query_forgejo_api.py --match actions/variables --show-schema
 python3 scripts/query_forgejo_api.py --match actions/runners --show-schema
-python3 scripts/query_forgejo_api.py --match workflows --show-schema
+python3 scripts/query_forgejo_api.py --match actions/runs --show-schema
+python3 scripts/query_forgejo_api.py --path-prefix /repos/{owner}/{repo}/actions/runs/{run_id}/jobs --show-schema
+python3 scripts/query_forgejo_api.py --path-prefix /repos/{owner}/{repo}/actions/jobs/{job_id}/logs --show-schema
+python3 scripts/query_forgejo_api.py --path-prefix /repos/{owner}/{repo}/actions/runs/{run_id}/logs --show-schema
+python3 scripts/query_forgejo_api.py --match actions/tasks --show-schema
 ```
 
 ## Collaboration And Review

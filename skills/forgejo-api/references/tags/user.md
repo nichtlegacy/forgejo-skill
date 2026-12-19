@@ -1,6 +1,6 @@
 # Tag: user
 
-- Operations: `79`
+- Operations: `81`
 
 ## GET `/user`
 
@@ -72,6 +72,16 @@
 - Body schema: none
 - Responses: `200`, `400`, `401`, `404`
 
+## GET `/user/actions/secrets`
+
+- Summary: List actions secrets of the current user
+- Operation ID: `userListActionsSecrets`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: none
+- Query params: `page`, `limit`
+- Body schema: none
+- Responses: `200`, `401`, `404`
+
 ## DELETE `/user/actions/secrets/{secretname}`
 
 - Summary: Delete a secret in a user scope
@@ -141,6 +151,16 @@
 - Query params: none
 - Body schema: `UpdateVariableOption`
 - Responses: `201`, `204`, `400`, `401`, `403`, `404`
+
+## POST `/user/activitypub/follow`
+
+- Summary: Follow a remote activitypub account
+- Operation ID: `userCurrentActivityPubFollow`
+- Auth: `BasicAuth, AuthorizationHeaderToken, SudoParam, SudoHeader, TOTPHeader`
+- Path params: none
+- Query params: none
+- Body schema: `APRemoteFollowOption`
+- Responses: `204`, `401`, `403`, `404`
 
 ## GET `/user/applications/oauth2`
 

@@ -4,7 +4,33 @@ Reusable skills for Forgejo-focused agents.
 
 Current skill:
 
-- `forgejo-api`: local Swagger mirror, task router, workflow playbooks, and query scripts for the Forgejo REST API
+- `forgejo-api`: local Swagger mirror, task router, workflow playbooks, and query scripts for the Forgejo REST API, plus helpers that wait for Forgejo Actions CI after a push, diagnose runs and jobs, and manage registry tokens for image pushes
+
+## Configuration
+
+The helper scripts talk to one Forgejo instance:
+
+```bash
+export FORGEJO_URL=https://git.example.com
+export FORGEJO_PAT=...            # or store it, see below
+```
+
+Instead of exporting the token, keep it out of your shell:
+
+- macOS Keychain: `FORGEJO_URL=... skills/forgejo-api/scripts/store_forgejo_token.sh` (service `forgejo-api`, account = instance host)
+- user env file: `FORGEJO_URL=... skills/forgejo-api/scripts/store_forgejo_env.sh` writes `FORGEJO_URL` and `FORGEJO_PAT` to `~/.config/forgejo-api/.env` with mode `600`
+
+Optional:
+
+- `FORGEJO_REMOTE_HOSTS`: comma-separated SSH aliases that point at the instance, so `forgejo_ci_wait.py` does not warn about them
+- `FORGEJO_ADMIN_CMD`: command prefix that runs the Forgejo admin CLI, used by `forgejo_registry_token.py` to mint `write:package` tokens, for example `ssh forgejo-host sudo -u git forgejo --config /etc/forgejo/app.ini`
+- `FORGEJO_SWAGGER_URL`: source for refreshing the local Swagger mirror
+
+Wait for CI right after a push:
+
+```bash
+python3 skills/forgejo-api/scripts/forgejo_ci_wait.py
+```
 
 ## Install
 
@@ -62,8 +88,9 @@ Refresh the Forgejo snapshot and generated references:
 python3 skills/forgejo-api/scripts/refresh_forgejo_api_docs.py
 ```
 
-Validate the packaged skill:
+Validate the packaged skill and, for Codex users, the MCP allowlist in `~/.codex/config.toml`:
 
 ```bash
 python3 skills/forgejo-api/scripts/validate_skill.py
+python3 skills/forgejo-api/scripts/check_forgejo_mcp.py
 ```

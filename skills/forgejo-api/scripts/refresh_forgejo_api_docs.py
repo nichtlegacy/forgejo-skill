@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCES_DIR = ROOT / "references"
@@ -107,7 +107,8 @@ def redact_source_url(source_url: str | None) -> str:
 
 
 def fetch_spec(source_url: str, timeout: int) -> tuple[dict[str, Any], str]:
-    with urlopen(source_url, timeout=timeout) as response:
+    request = Request(source_url, headers={"User-Agent": "Forgejo-Skill-Docs/1.0"})
+    with urlopen(request, timeout=timeout) as response:
         payload = response.read().decode("utf-8")
     spec = json.loads(payload)
     fetched_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat()

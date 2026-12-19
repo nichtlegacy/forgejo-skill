@@ -43,21 +43,21 @@ curl -sS -H "Authorization: token $FORGEJO_ADMIN_TOKEN" \
 
 ## Common Query Params
 
-- `page`: used by `102` operations
-- `limit`: used by `100` operations
+- `page`: used by `106` operations
+- `limit`: used by `104` operations
+- `q`: used by `10` operations
 - `sort`: used by `10` operations
 - `since`: used by `10` operations
 - `before`: used by `10` operations
-- `q`: used by `9` operations
 - `labels`: used by `8` operations
 - `ref`: used by `7` operations
 - `state`: used by `6` operations
+- `name`: used by `6` operations
+- `verification`: used by `5` operations
+- `files`: used by `5` operations
 - `visible`: used by `4` operations
 - `all`: used by `4` operations
 - `status-types`: used by `4` operations
-- `date`: used by `4` operations
-- `verification`: used by `4` operations
-- `files`: used by `4` operations
 
 ## Write Checklist
 

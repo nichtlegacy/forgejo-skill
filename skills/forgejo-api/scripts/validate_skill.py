@@ -18,15 +18,23 @@ REQUIRED_FILES = [
     "references/recipes.md",
     "references/overview.md",
     "references/http-patterns.md",
+    "references/mcp.md",
+    "references/mcp-tools.json",
     "references/schema-groups.md",
     "references/swagger/swagger.v1.json",
     "references/workflows/repo-and-content.md",
     "references/workflows/automation-and-actions.md",
+    "references/workflows/actions-diagnostics.md",
     "references/workflows/collaboration-and-review.md",
     "references/workflows/admin-and-org.md",
     "references/workflows/release-and-packages.md",
     "scripts/refresh_forgejo_api_docs.py",
     "scripts/query_forgejo_api.py",
+    "scripts/forgejo_request.py",
+    "scripts/forgejo_registry_token.py",
+    "scripts/check_forgejo_mcp.py",
+    "scripts/store_forgejo_env.sh",
+    "scripts/store_forgejo_token.sh",
 ]
 
 

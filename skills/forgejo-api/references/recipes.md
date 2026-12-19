@@ -82,7 +82,7 @@ Body uses `CreateKeyOption`:
 
 ```json
 {
-  "title": "proxmox-deploy",
+  "title": "deploy-host",
   "key": "ssh-ed25519 AAAA...",
   "read_only": true
 }
@@ -94,7 +94,7 @@ curl -sS \
   -H "Authorization: token $FORGEJO_TOKEN" \
   -H "Content-Type: application/json" \
   "$FORGEJO_BASE_URL/api/v1/repos/my-user/example-repo/keys" \
-  -d '{"title":"proxmox-deploy","key":"ssh-ed25519 AAAA...","read_only":true}'
+  -d '{"title":"deploy-host","key":"ssh-ed25519 AAAA...","read_only":true}'
 ```
 
 ## Create A File In A Repo
@@ -120,24 +120,22 @@ curl -sS \
 
 Endpoint: `PUT /repos/{owner}/{repo}/actions/secrets/{secretname}`
 
-Body uses `CreateOrUpdateSecretOption`:
+Body uses `CreateOrUpdateSecretOption`: `{"data": "<value>"}`. Line endings normalize to LF; base64-encode first if exact line endings must survive.
 
-```json
-{
-  "data": "actual-secret-value"
-}
-```
+For `REGISTRY_TOKEN` do not use this recipe; run `scripts/forgejo_registry_token.py set owner/repo`.
 
-Live note from the schema: line endings normalize to LF. Base64-encode first if exact line endings must survive.
+For other secrets, the value must never appear in argv, chat or logs. Take it from a file (for example from `request_secret` with `delivery: "file"`), build the body in a mode-600 temp file and send it with `--data-file`:
 
 ```bash
-curl -sS \
-  -X PUT \
-  -H "Authorization: token $FORGEJO_TOKEN" \
-  -H "Content-Type: application/json" \
-  "$FORGEJO_BASE_URL/api/v1/repos/my-user/example-repo/actions/secrets/REGISTRY_TOKEN" \
-  -d '{"data":"actual-secret-value"}'
+umask 077; BODY=$(mktemp)
+python3 -I -c 'import json,sys; json.dump({"data": open(sys.argv[1]).read().strip()}, open(sys.argv[2], "w"))' "$VALUE_FILE" "$BODY"
+python3 scripts/forgejo_request.py PUT /repos/my-user/example-repo/actions/secrets/MY_SECRET \
+  --data-file "$BODY" --content-type application/json
+rm -f "$BODY"
+python3 scripts/forgejo_request.py GET /repos/my-user/example-repo/actions/secrets   # expect the name
 ```
+
+Expect `201` (created) or `204` (updated). Secret values cannot be read back.
 
 ## Set A Repo Actions Variable
 

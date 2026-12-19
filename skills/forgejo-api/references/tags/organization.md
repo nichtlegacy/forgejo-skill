@@ -620,7 +620,7 @@
 - Path params: `id`, `username`
 - Query params: none
 - Body schema: none
-- Responses: `204`, `404`
+- Responses: `204`, `404`, `409`
 
 ## GET `/teams/{id}/repos`
 
