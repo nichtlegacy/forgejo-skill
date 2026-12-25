@@ -31,6 +31,8 @@ REQUIRED_FILES = [
     "scripts/refresh_forgejo_api_docs.py",
     "scripts/query_forgejo_api.py",
     "scripts/forgejo_request.py",
+    "scripts/forgejo_ci_wait.py",
+    "scripts/forgejo_queue.py",
     "scripts/forgejo_registry_token.py",
     "scripts/check_forgejo_mcp.py",
     "scripts/store_forgejo_env.sh",

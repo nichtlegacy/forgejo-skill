@@ -45,7 +45,9 @@ def clean(line: str) -> str:
 
 
 class ApiError(RuntimeError):
-    pass
+    def __init__(self, message: str, status: int | None = None) -> None:
+        super().__init__(message)
+        self.status = status
 
 
 def log(message: str) -> None:
@@ -92,7 +94,7 @@ class Client:
                     return body if raw else json.loads(body)
             except urllib.error.HTTPError as error:
                 if error.code < 500:
-                    raise ApiError(f"GET {path}: HTTP {error.code} {error.reason}") from None
+                    raise ApiError(f"GET {path}: HTTP {error.code} {error.reason}", error.code) from None
                 last = error
             except (urllib.error.URLError, TimeoutError, OSError) as error:
                 last = error

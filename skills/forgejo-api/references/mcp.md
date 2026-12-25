@@ -10,6 +10,7 @@ Use the `forgejo` MCP server when the client exposes it and the requested operat
 4. Do not substitute a similarly named tool that is not exposed.
 5. Keep mutations on the REST helper path with the write checks in `SKILL.md`. The local MCP profile intentionally exposes no write tools.
 6. To wait for CI after a push, do not loop over `list_workflow_runs`; run `scripts/forgejo_ci_wait.py` as described in `SKILL.md`. MCP calls are for one-off reads.
+7. To see, cancel, rerun or reorder queued runs, use `scripts/forgejo_queue.py`. The MCP has no tool for the queue across repositories, for reruns, or for prioritizing.
 
 ## Enabled read tools
 
@@ -25,6 +26,18 @@ Use the `forgejo` MCP server when the client exposes it and the requested operat
 | Releases | `list_releases`, `get_release_by_id`, `get_release_by_tag`, `get_latest_release` |
 
 Use the narrowest call that answers the question. Repository coordinates are `owner` and `repo`. For Actions, resolve a run before requesting its jobs, then resolve a job before requesting logs. Run-scoped tools take the database run ID that `list_workflow_runs` prints as `#1752`, not the UI run number. `get_action_job_logs` returns the tail by default and accepts `offset` and `max_bytes`.
+
+## Write tools outside the profile
+
+The server (v3.7.1) also advertises Actions write tools. They are not in `mcp-tools.json` on purpose, so Codex does not expose them. Use the REST counterpart:
+
+| MCP tool | Effect | Use instead |
+| --- | --- | --- |
+| `cancel_workflow_run` | cancels a waiting or running run; a finished run stays unchanged and also counts as success | `scripts/forgejo_queue.py cancel` |
+| `dispatch_workflow` | starts a workflow | `POST .../actions/workflows/{workflowfilename}/dispatches` |
+| `delete_workflow_run` | deletes a finished run with its logs and artifacts, not reversible | `DELETE .../actions/runs/{run_id}`, only on explicit request |
+
+The two run tools take the database run ID, not the UI run number. `forgejo_queue.py` resolves the UI number itself.
 
 ## Safety boundary
 

@@ -1,6 +1,6 @@
 ---
 name: forgejo-api
-description: Use after every git push to a Forgejo instance to wait for and check the Forgejo Actions CI result, and whenever work needs the Forgejo REST API, especially to inspect endpoints from a local Swagger snapshot, map tasks to the right repo, org, user, admin, actions, issue, or package endpoints, and build or validate curl and JSON payloads.
+description: Use after every git push to a Forgejo instance to wait for and check the Forgejo Actions CI result, to inspect or control the Actions queue (list, cancel, rerun, prioritize runs), and whenever work needs the Forgejo REST API, especially to inspect endpoints from a local Swagger snapshot, map tasks to the right repo, org, user, admin, actions, issue, or package endpoints, and build or validate curl and JSON payloads.
 ---
 
 # Forgejo API
@@ -41,11 +41,15 @@ How to run it so you are woken when it ends:
 | --- | --- | --- |
 | 0 | every run succeeded | report success with the run URL |
 | 1 | a run failed or was cancelled | the output already contains the failing jobs, error lines and the log tail up to the failure; the full log is saved under `/tmp/forgejo-ci/`. Fix, push, wait again |
-| 2 | timeout, runs still pending | report which runs are pending and their URLs; check the runner if they never started |
+| 2 | timeout, runs still pending | report which runs are pending and their URLs; if they never started, run `forgejo_queue.py list` |
 | 3 | no run appeared for the commit | check that the commit was pushed and that a workflow matches the event, branch and paths |
 | 4 | git, auth or API error | read the message; fall back to the diagnostics playbook |
 
 For an older or user-linked run, follow [references/workflows/actions-diagnostics.md](references/workflows/actions-diagnostics.md).
+
+## Inspect and control the Actions queue
+
+`python3 <skill-dir>/scripts/forgejo_queue.py list` shows running and waiting jobs of all readable repositories; `cancel <run>`, `rerun <run>` and `prioritize <run>` change the queue. Only cancel, rerun or displace runs the user named or that you started yourself; for anything else show the preview and ask. Details: [Queue control](references/workflows/automation-and-actions.md#queue-control).
 
 ## Registry token for CI image pushes
 
@@ -70,9 +74,6 @@ For an older or user-linked run, follow [references/workflows/actions-diagnostic
 ```bash
 python3 scripts/query_forgejo_api.py --list-tags
 python3 scripts/query_forgejo_api.py --path-prefix /repos/{owner}/{repo}/pulls --limit 20
-python3 scripts/query_forgejo_api.py --match actions/secrets --show-schema
-python3 scripts/query_forgejo_api.py --match actions/runs --show-schema
-python3 scripts/query_forgejo_api.py --path-prefix /repos/{owner}/{repo}/actions/jobs/{job_id}/logs --show-schema
 python3 scripts/query_forgejo_api.py --tag repository --method POST --match workflow
 python3 scripts/query_forgejo_api.py --schema CreateRepoOption
 rg -n "CreateRepoOption|updateRepoSecret|/repos/\\{owner\\}/\\{repo\\}" references/swagger/swagger.v1.json
@@ -110,7 +111,7 @@ Key outputs:
 - raw spec: `references/swagger/swagger.v1.json`
 - machine-readable MCP allowlist: `references/mcp-tools.json`
 - request helper (env, Keychain or env file): `scripts/forgejo_request.py`
-- blocking CI waiter with exit codes: `scripts/forgejo_ci_wait.py`
+- blocking CI waiter with exit codes: `scripts/forgejo_ci_wait.py`; queue control: `scripts/forgejo_queue.py`
 - User-level env fallback: `scripts/store_forgejo_env.sh`
 - schema grouping summary: [references/schema-groups.md](references/schema-groups.md)
 
@@ -131,7 +132,7 @@ Key outputs:
 
 - task router: [references/task-router.md](references/task-router.md)
 - repo creation, contents, hooks, protection: [references/workflows/repo-and-content.md](references/workflows/repo-and-content.md)
-- Actions, secrets, variables, runners, dispatch: [references/workflows/automation-and-actions.md](references/workflows/automation-and-actions.md)
+- Actions, secrets, variables, runners, dispatch, queue: [references/workflows/automation-and-actions.md](references/workflows/automation-and-actions.md)
 - issues, labels, milestones, pull requests, notifications: [references/workflows/collaboration-and-review.md](references/workflows/collaboration-and-review.md)
 - org, team, user, admin, quota work: [references/workflows/admin-and-org.md](references/workflows/admin-and-org.md)
 - releases, assets, package linking: [references/workflows/release-and-packages.md](references/workflows/release-and-packages.md)

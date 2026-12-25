@@ -39,16 +39,18 @@ Calling `GET /repos/owner/repo/actions/runs/3` directly can return `404`: `3` is
 | --- | --- | --- |
 | List or filter runs | `GET /repos/{owner}/{repo}/actions/runs` | object with `workflow_runs` and `total_count` |
 | Inspect run metadata | `GET /repos/{owner}/{repo}/actions/runs/{run_id}` | `ActionRun` |
-| List jobs in one run | `GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs` | array of `ActionRunJob` |
+| List jobs in one run | `GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs` | array of `ActionRunJob`, without `steps` |
+| Inspect one job with its steps | `GET /repos/{owner}/{repo}/actions/jobs/{job_id}` | `ActionRunJob` with `steps` |
 | Download one job's plaintext log | `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs?attempt={attempt}` | plaintext; `200` or `206` |
+| Download one step's log | `GET /repos/{owner}/{repo}/actions/jobs/{job_id}/logs?step={number}` | plaintext of that step |
 | Download every job log in a run | `GET /repos/{owner}/{repo}/actions/runs/{run_id}/logs` | ZIP of plaintext logs |
 | List task summaries | `GET /repos/{owner}/{repo}/actions/tasks` | object with `workflow_runs` and `total_count` |
 
-`GET /repos/{owner}/{repo}/actions/runners/jobs` is a runner/job search surface, not the historical job list for a completed run. Do not use it to diagnose a failed run.
+`GET /repos/{owner}/{repo}/actions/runners/jobs` is the live queue of waiting and running jobs, not the historical job list for a completed run. Do not use it to diagnose a failed run. To see why a run does not start, use `scripts/forgejo_queue.py list` ([Queue Control](automation-and-actions.md#queue-control)).
 
-The REST surface has no separate step-detail route in this snapshot. Step names,
-command output, error text, and the final exit code are in the plaintext job
-log.
+Step names, status and times are in `steps` of the single-job route; a job no
+runner has picked up yet has no `steps`. Command output, error text, and the
+final exit code are only in the plaintext job log.
 
 ## Read-only investigation
 
@@ -127,7 +129,20 @@ python3 scripts/forgejo_request.py GET \
 
 ## Find the actual error
 
-Run status alone only says that the workflow result failed. Job status identifies the failing or skipped job; the step-level reason is normally in the plaintext job log:
+Run status alone only says that the workflow result failed. Job status identifies the failing or skipped job, and its `steps` identify the failing step:
+
+```bash
+python3 scripts/forgejo_request.py GET "/repos/${owner}/${repo}/actions/jobs/${job_id}" |
+python3 -c '
+import json
+import sys
+
+for step in json.load(sys.stdin).get("steps") or []:
+    print(step["number"], step["status"], step["name"])
+'
+```
+
+Pass the step's `number` as `?step=` to the log route to read only that step. The reason itself is in the plaintext log:
 
 ```bash
 rg -n -i \

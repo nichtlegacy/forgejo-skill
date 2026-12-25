@@ -30,6 +30,7 @@ Use [workflows/automation-and-actions.md](workflows/automation-and-actions.md) f
 - Actions secrets or variables (`REGISTRY_TOKEN` for image pushes: `scripts/forgejo_registry_token.py`)
 - runner registration or listing
 - workflow dispatch
+- the Actions queue: list, cancel, rerun or prioritize runs (`scripts/forgejo_queue.py`)
 - action run numbers, run IDs, jobs, attempts, or logs
 - finding the reason for a failed or skipped job
 

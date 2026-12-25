@@ -4,7 +4,7 @@ Reusable skills for Forgejo-focused agents.
 
 Current skill:
 
-- `forgejo-api`: local Swagger mirror, task router, workflow playbooks, and query scripts for the Forgejo REST API, plus helpers that wait for Forgejo Actions CI after a push, diagnose runs and jobs, and manage registry tokens for image pushes
+- `forgejo-api`: local Swagger mirror, task router, workflow playbooks, and query scripts for the Forgejo REST API, plus helpers that wait for Forgejo Actions CI after a push, show and control the Actions queue, diagnose runs and jobs, and manage registry tokens for image pushes
 
 ## Configuration
 
@@ -30,6 +30,15 @@ Wait for CI right after a push:
 
 ```bash
 python3 skills/forgejo-api/scripts/forgejo_ci_wait.py
+```
+
+Show the Actions queue and control it:
+
+```bash
+python3 skills/forgejo-api/scripts/forgejo_queue.py list
+python3 skills/forgejo-api/scripts/forgejo_queue.py cancel owner/repo#77
+python3 skills/forgejo-api/scripts/forgejo_queue.py rerun owner/repo#77
+python3 skills/forgejo-api/scripts/forgejo_queue.py prioritize owner/repo#77   # preview, --apply to do it
 ```
 
 ## Install
